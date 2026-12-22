@@ -60,6 +60,12 @@ header{display:contents}
 @media(max-width:600px){body{padding-bottom:0}.brand{padding:14px 18px 10px}.brand .name{font-size:40px}.brand .meta{font-size:9px;text-align:right}
 .ctrls{width:calc(100% - 24px);gap:4px 12px;padding:10px 16px}#stage{padding-top:28px}}
 </style>
+<style>
+html,body{height:auto;min-height:100%}
+html:has(body.dark){background:#0e0d0c;color-scheme:dark}
+button#intro span{background:none;text-shadow:0 0 6px #fff,0 0 10px #fff,0 0 16px #fff,0 0 24px #fff}
+@media(max-width:600px){.grid{grid-template-columns:repeat(6,1fr)}.cell .g{font-size:26px}.cell .c{font-size:8px}section.glyphs{padding:18px 12px 28px}}
+</style>
 </head>
 <body>
 <header>
@@ -83,6 +89,7 @@ header{display:contents}
 const G="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,?!:;'\"-_()[]{}<>/\\|@#$%&*+=~^`";
 const t=document.getElementById('type');
 const set=(id,fn)=>{const el=document.getElementById(id),v=document.getElementById(id+'V');const u=()=>{fn(el.value);};el.addEventListener('input',u);u();};
+{const m=innerWidth<600;document.getElementById('size').value=m?64:96;document.getElementById('lead').value=m?130:140;}
 set('size',v=>{t.style.fontSize=v+'px';document.getElementById('sizeV').textContent=v;});
 set('track',v=>{t.style.letterSpacing=(v/100)+'em';document.getElementById('trackV').textContent=v;});
 set('lead',v=>{t.style.lineHeight=(v/100);document.getElementById('leadV').textContent=(v/100).toFixed(2);});
