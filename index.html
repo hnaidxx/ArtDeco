@@ -66,6 +66,11 @@ html:has(body.dark){background:#0e0d0c;color-scheme:dark}
 button#intro span{background:none;text-shadow:0 0 6px #fff,0 0 10px #fff,0 0 16px #fff,0 0 24px #fff}
 @media(max-width:600px){.grid{grid-template-columns:repeat(6,1fr)}.cell .g{font-size:26px}.cell .c{font-size:8px}section.glyphs{padding:18px 12px 28px}}
 </style>
+<style>
+#intro[hidden]{display:none}
+body.dark #intro{background:#0e0d0c}
+body.dark button#intro span{color:#f4f1ea;text-shadow:0 0 6px #0e0d0c,0 0 10px #0e0d0c,0 0 16px #0e0d0c,0 0 24px #0e0d0c}
+</style>
 </head>
 <body>
 <header>
@@ -118,13 +123,18 @@ t.textContent='Art Deco';
 <script>
 (()=>{
 const el=document.getElementById('intro'),cv=el.querySelector('canvas'),x=cv.getContext('2d');
+// follow the device's light/dark setting
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const theme=()=>{document.body.classList.toggle('dark',mq.matches);document.getElementById('mode').textContent=mq.matches?'Light':'Dark';};
+theme();
+mq.addEventListener('change',()=>{theme();if(el.isConnected&&!el.hidden)list.forEach(b=>b.img=sprite(pick(),null,b.max));});
 const NAME='Art Deco',words=['A~*','(Q)','&g','{R}','?!','<S>','@j','#W','K+y','[M]'];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W,H,list=[],raf;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=()=>words[Math.random()*words.length|0];
 function paint(c,w,fit){
- c.fillStyle='#000';c.textBaseline='middle';c.font='100px "Art Deco"';
+ c.fillStyle=document.body.classList.contains('dark')?'#f4f1ea':'#000';c.textBaseline='middle';c.font='100px "Art Deco"';
  const size=100*Math.min(1.6,310/c.measureText(fit||w).width);c.font=size+'px "Art Deco"';
  for(let i=0;i<8;i++)for(const f of[1,-1]){c.save();c.rotate(i*Math.PI/4);c.scale(1,f);c.fillText(w,45,-size*.3);c.restore();}
 }
@@ -165,7 +175,7 @@ el.addEventListener('pointermove',e=>{const n=performance.now();if(typing||!list
 function enter(){
  el.classList.add('out');el.disabled=true;removeEventListener('resize',size);
  const t=document.getElementById('type');t.focus();const r=document.createRange();r.selectNodeContents(t);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);
- setTimeout(()=>{cancelAnimationFrame(raf);el.remove();},600);
+ setTimeout(()=>{cancelAnimationFrame(raf);el.hidden=true;},600);
 }
 el.onclick=()=>{
  if(typing)return;typing=true;
